@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tebak Skor — Piala Dunia FIFA 2026</title>
+<meta name="description" content="Prediksi skor, voting pemenang, bracket, dan tebak juara dunia Piala Dunia FIFA 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="field-lines" aria-hidden="true"></div>
+<div class="orb orb-1" aria-hidden="true"></div>
+<div class="orb orb-2" aria-hidden="true"></div>
+<div class="orb orb-3" aria-hidden="true"></div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-mark">⚽</span>
+      <div class="brand-text">
+        <span class="brand-kicker">CANADA · MÉXICO · USA 2026</span>
+        <h1 class="brand-title">Tebak Skor <em>2026</em></h1>
+      </div>
+    </div>
+    <nav class="tab-nav" aria-label="Navigasi utama">
+      <button class="tab-btn is-active" data-tab="dashboard" type="button">
+        <span class="tab-num">01</span> Dashboard
+      </button>
+      <button class="tab-btn" data-tab="bracket" type="button">
+        <span class="tab-num">02</span> Bracket
+      </button>
+      <button class="tab-btn" data-tab="juara" type="button">
+        <span class="tab-num">03</span> Juara Dunia
+      </button>
+      <button class="tab-btn" data-tab="leaderboard" type="button">
+        <span class="tab-num">04</span> Peringkat
+      </button>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<main>
+
+  <!-- ============================================================
+       TAB 1: DASHBOARD
+  ============================================================ -->
+  <section class="tab-panel is-active" id="panel-dashboard" data-panel="dashboard">
+
+    <!-- ONBOARDING CARD -->
+    <div class="onboarding-card">
+      <div class="onboarding-steps">
+        <div class="ob-step">
+          <span class="ob-num">1</span>
+          <div>
+            <strong>Klik kartu pertandingan</strong>
+            <p>Pilih laga yang ingin kamu prediksi</p>
+          </div>
+        </div>
+        <div class="ob-arrow">→</div>
+        <div class="ob-step">
+          <span class="ob-num">2</span>
+          <div>
+            <strong>Isi nama &amp; tebak skor</strong>
+            <p>Atau cukup vote siapa yang menang</p>
+          </div>
+        </div>
+        <div class="ob-arrow">→</div>
+        <div class="ob-step">
+          <span class="ob-num">3</span>
+          <div>
+            <strong>Pantau peringkat</strong>
+            <p>Poin otomatis dihitung setelah hasil resmi masuk</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAT STRIP -->
+    <div class="hero-stat-strip">
+      <div class="stat-card">
+        <span class="stat-num" id="statMatches">0</span>
+        <span class="stat-label">Total Laga</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="statPredictions">0</span>
+        <span class="stat-label">Tebakan Masuk</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="statPlayers">0</span>
+        <span class="stat-label">Peserta Aktif</span>
+      </div>
+      <div class="stat-cta">
+        <button class="btn btn-primary" data-goto="bracket">🗂 Isi Bracket</button>
+        <button class="btn btn-ghost" data-goto="leaderboard">🏅 Lihat Peringkat</button>
+      </div>
+    </div>
+
+    <!-- POIN INFO -->
+    <div class="points-info-bar">
+      <span>🎯 Sistem Poin:</span>
+      <span class="pi-item"><b>+5</b> Skor tepat persis</span>
+      <span class="pi-item"><b>+2</b> Hasil benar (menang/seri/kalah)</span>
+      <span class="pi-item"><b>+1</b> Vote pemenang benar</span>
+      <span class="pi-item"><b>+10</b> Juara dunia tepat</span>
+    </div>
+
+    <div class="section-head">
+      <h3><span class="section-num">§1</span> Jadwal Pertandingan</h3>
+    </div>
+
+    <!-- MARQUEE INFO BANNER -->
+    <div class="marquee-banner" aria-label="Info jadwal">
+      <div class="marquee-track">
+        <span class="marquee-item"><span class="marquee-dot"></span> Status pertandingan diperbarui otomatis setiap 30 detik</span>
+        <span class="marquee-sep">✦</span>
+        <span class="marquee-item">🖱️ Klik kartu untuk tebak skor atau vote pemenang</span>
+        <span class="marquee-sep">✦</span>
+        <span class="marquee-item">✔ Pertandingan grup yang sudah selesai menampilkan skor resmi</span>
+        <span class="marquee-sep">✦</span>
+        <span class="marquee-item">🏆 Poin dihitung otomatis setelah hasil resmi masuk</span>
+        <span class="marquee-sep">✦</span>
+        <span class="marquee-item"><span class="marquee-dot"></span> Status pertandingan diperbarui otomatis setiap 30 detik</span>
+        <span class="marquee-sep">✦</span>
+        <span class="marquee-item">🖱️ Klik kartu untuk tebak skor atau vote pemenang</span>
+        <span class="marquee-sep">✦</span>
+        <span class="marquee-item">✔ Pertandingan grup yang sudah selesai menampilkan skor resmi</span>
+        <span class="marquee-sep">✦</span>
+        <span class="marquee-item">🏆 Poin dihitung otomatis setelah hasil resmi masuk</span>
+        <span class="marquee-sep">✦</span>
+      </div>
+    </div>
+
+    <!-- FILTER BUTTONS -->
+    <div class="filter-bar">
+      <button class="filter-btn is-active" data-filter="grup" type="button">🏟 Fase Grup (72 laga)</button>
+      <button class="filter-btn" data-filter="r16" type="button">🏆 Babak 32 Besar (16 laga)</button>
+    </div>
+
+    <div class="match-grid" id="matchGrid"></div>
+
+  </section>
+
+  <!-- ============================================================
+       TAB 2: BRACKET
+  ============================================================ -->
+  <section class="tab-panel" id="panel-bracket" data-panel="bracket">
+    <div class="section-head">
+      <h3><span class="section-num">§2</span> Bracket Fase Gugur</h3>
+      <p>Klik nama tim untuk memajukannya ke babak berikut. Simpan bracket kamu dengan nama agar bisa dimuat lagi nanti.</p>
+    </div>
+    <div class="bracket-toolbar">
+      <input type="text" id="bracketName" class="input" placeholder="Nama kamu untuk simpan bracket…" maxlength="40">
+      <button class="btn btn-primary" id="saveBracketBtn">💾 Simpan Bracket</button>
+      <button class="btn btn-outline" id="resetBracketBtn">🔄 Reset</button>
+    </div>
+    <div class="bracket-wrap">
+      <div class="bracket" id="bracketContainer"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TAB 3: TEBAK JUARA DUNIA
+  ============================================================ -->
+  <section class="tab-panel" id="panel-juara" data-panel="juara">
+    <div class="section-head">
+      <h3><span class="section-num">§3</span> Tebak Juara Dunia 2026</h3>
+      <p>Satu tebakan per nama. Negara mana yang kamu yakin akan angkat trofi di MetLife Stadium, 19 Juli 2026?</p>
+    </div>
+
+    <form class="champion-form" id="championForm">
+      <div class="field-row">
+        <div class="field">
+          <label for="champPlayerName">Nama kamu</label>
+          <input type="text" id="champPlayerName" class="input" placeholder="Misal: Budi Santoso" maxlength="40" required>
+        </div>
+        <div class="field">
+          <label for="champCountry">Negara juara pilihanmu</label>
+          <input type="text" id="champCountry" list="countryList" class="input" placeholder="Misal: Argentina" maxlength="30" required autocomplete="off">
+          <datalist id="countryList"></datalist>
+          <span class="field-hint">Ketik nama negara lalu pilih dari daftar</span>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-wide">🔒 Kunci Tebakan Juara</button>
+    </form>
+
+    <div class="section-head section-head--tight">
+      <h3><span class="section-num">§3.1</span> Distribusi Tebakan Juara</h3>
+    </div>
+    <div class="champion-board" id="championBoard"></div>
+  </section>
+
+  <!-- ============================================================
+       TAB 4: LEADERBOARD
+  ============================================================ -->
+  <section class="tab-panel" id="panel-leaderboard" data-panel="leaderboard">
+    <div class="section-head">
+      <h3><span class="section-num">§4</span> Papan Peringkat</h3>
+      <p>Poin dihitung otomatis setelah hasil resmi dimasukkan admin. Refresh otomatis setiap 30 detik.</p>
+    </div>
+
+    <div class="leaderboard-wrap">
+      <table class="leaderboard-table" id="leaderboardTable">
+        <thead>
+          <tr>
+            <th>Peringkat</th>
+            <th>Nama</th>
+            <th>Tebak Skor</th>
+            <th>Voting</th>
+            <th>Juara Dunia</th>
+            <th>Total Poin</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardBody"></tbody>
+      </table>
+      <p class="empty-state" id="leaderboardEmpty">Belum ada tebakan masuk. Yuk isi prediksi di tab lain!</p>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div class="section-head section-head--tight">
+      <h3><span class="section-num">§4.1</span> Input Hasil Resmi <span class="admin-tag">Panel Admin</span></h3>
+      <p>Masukkan skor akhir resmi tiap laga untuk menghitung ulang poin secara otomatis. Hasil grup sudah otomatis terisi.</p>
+    </div>
+
+    <div class="admin-grid" id="adminGrid"></div>
+
+    <!-- SET JUARA RESMI -->
+    <div class="section-head section-head--tight">
+      <h3><span class="section-num">§4.2</span> Tetapkan Juara Resmi <span class="admin-tag">Panel Admin</span></h3>
+      <p>Isi negara juara setelah final selesai untuk mengaktifkan poin +10.</p>
+    </div>
+    <form class="official-champ-form" id="officialChampForm">
+      <input type="text" id="officialChampInput" class="input" list="countryList" placeholder="Nama negara juara (misal: Brasil)" maxlength="30" autocomplete="off">
+      <button type="submit" class="btn btn-primary">🏆 Tetapkan Juara</button>
+    </form>
+
+  </section>
+
+</main>
+
+<!-- ============================================================
+     MODAL: TEBAK SKOR + VOTING
+============================================================ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="Tutup">✕</button>
+    <span class="modal-kicker" id="modalKicker">GRUP A</span>
+    <h3 class="modal-title" id="modalTitle">Tim A vs Tim B</h3>
+    <p class="modal-sub" id="modalSub">Tanggal · Venue</p>
+
+    <div id="closedNote" style="display:none"></div>
+
+    <div id="predictSection">
+      <div class="field modal-name-field">
+        <label for="predictPlayerName">👤 Nama kamu (untuk semua aksi di bawah)</label>
+        <input type="text" id="predictPlayerName" class="input" placeholder="Misal: Zahkhuandy" maxlength="40" required>
+      </div>
+
+      <div class="modal-section-title">🎯 Tebak Skor Akhir <span class="pts-badge">+5 atau +2 pts</span></div>
+      <form id="predictForm" class="predict-form">
+        <div class="score-input-row">
+          <div class="score-team">
+            <span class="score-team-label" id="scoreLabelA">Tim A</span>
+            <input type="number" id="scoreA" class="score-input" min="0" max="20" value="0" required>
+          </div>
+          <span class="score-divider">:</span>
+          <div class="score-team">
+            <span class="score-team-label" id="scoreLabelB">Tim B</span>
+            <input type="number" id="scoreB" class="score-input" min="0" max="20" value="0" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-wide">💾 Simpan Tebakan Skor</button>
+      </form>
+    </div>
+
+    <div id="votingSection" style="display:none">
+      <div class="modal-section-title">🗳 Vote Siapa yang Menang <span class="pts-badge">+1 pts</span></div>
+      <p class="modal-vote-hint">Tidak perlu tebak skor — cukup pilih pemenangmu!</p>
+      <div class="vote-buttons">
+        <button type="button" class="btn vote-btn" id="voteBtnA">Tim A</button>
+        <button type="button" class="btn vote-btn vote-btn-draw" id="voteBtnDraw">🤝 Seri</button>
+        <button type="button" class="btn vote-btn" id="voteBtnB">Tim B</button>
+      </div>
+    </div>
+
+    <div class="modal-existing">
+      <h4>📋 Tebakan skor yang masuk</h4>
+      <ul id="modalPredictionList" class="prediction-list"></ul>
+    </div>
+
+    <div class="modal-existing">
+      <h4>🗳 Voting yang masuk</h4>
+      <div id="modalVoteList"></div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <p>⚽ Tebak Skor Piala Dunia FIFA 2026 · dibikin untuk mendapatkan nilai tambahan · Status pertandingan otomatis berdasarkan jadwal resmi FIFA</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="storage.js"></script>
+<script src="scoring.js"></script>
+<script src="ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
